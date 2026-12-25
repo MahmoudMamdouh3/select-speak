@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse
+import asyncio
 from collections import OrderedDict
 import hashlib
 
@@ -81,18 +82,25 @@ async def synthesize_mp3(text: str, voice: str) -> bytes:
     if cached is not None:
         return cached
 
-    chunks: list[bytes] = []
-    communicator = edge_tts.Communicate(text, voice)
-    async for chunk in communicator.stream():
-        if chunk.get("type") == "audio":
-            chunks.append(chunk["data"])
+    last_exc: Exception | None = None
+    for attempt in range(3):
+        try:
+            chunks: list[bytes] = []
+            communicator = edge_tts.Communicate(text, voice)
+            async for chunk in communicator.stream():
+                if chunk.get("type") == "audio":
+                    chunks.append(chunk["data"])
+            audio = b"".join(chunks)
+            if audio:
+                cache.set(key, audio)
+                return audio
+            last_exc = RuntimeError("No audio data returned by TTS engine")
+        except Exception as exc:
+            last_exc = exc
+        if attempt < 2:
+            await asyncio.sleep(0.4 * (attempt + 1))
 
-    audio = b"".join(chunks)
-    if not audio:
-        raise RuntimeError("No audio data returned by TTS engine")
-
-    cache.set(key, audio)
-    return audio
+    raise RuntimeError(str(last_exc or "TTS synthesis failed"))
 
 
 async def handle_speak(request: web.Request) -> web.Response:

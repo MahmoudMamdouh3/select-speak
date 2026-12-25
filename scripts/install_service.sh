@@ -21,7 +21,7 @@ After=network-online.target
 
 [Service]
 Type=simple
-ExecStart=$VENV_DIR/bin/python $REPO_DIR/server/tts_server.py --host 127.0.0.1 --port 8787
+ExecStart="$VENV_DIR/bin/python" "$REPO_DIR/server/tts_server.py" --host 127.0.0.1 --port 8787
 Restart=on-failure
 RestartSec=3
 
