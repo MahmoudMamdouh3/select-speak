@@ -1,0 +1,259 @@
+:root {
+  --bg: #FBF7EF;
+  --surface: #FFFFFF;
+  --surface-alt: #F3EDE2;
+  --ink: #1C272C;
+  --ink-soft: #596A72;
+  --accent: #1C6E5A;
+  --accent-deep: #134B3D;
+  --line: #E3DBCD;
+  --danger: #B83A32;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F171A;
+    --surface: #182328;
+    --surface-alt: #213037;
+    --ink: #EAF1F4;
+    --ink-soft: #9FB1BA;
+    --accent: #2EA082;
+    --accent-deep: #5ED3B4;
+    --line: #2B3B42;
+    --danger: #E0635A;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 350px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  font-size: 13px;
+}
+
+.app {
+  padding: 14px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--accent-deep);
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.status-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.status-badge.ok {
+  background: rgba(28, 110, 90, 0.16);
+  color: var(--accent-deep);
+}
+
+.status-badge.offline {
+  background: rgba(184, 58, 50, 0.16);
+  color: var(--danger);
+}
+
+.playback-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+}
+
+.playback-card[hidden] {
+  display: none;
+}
+
+.playback-label {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.playback-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.provider-section {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.provider-section[hidden] {
+  display: none;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+input[type="text"],
+input[type="url"],
+input[type="password"],
+select {
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.speed-group {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+
+.speed-btn {
+  padding: 6px 0;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.speed-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.test-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn {
+  border: none;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: var(--accent-deep);
+}
+
+.btn.secondary {
+  background: var(--surface-alt);
+  color: var(--ink);
+  padding: 5px 10px;
+  font-size: 11.5px;
+}
+
+.btn.danger {
+  background: var(--danger);
+  color: #fff;
+  padding: 5px 10px;
+  font-size: 11.5px;
+}
+
+.error-box {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(184, 58, 50, 0.14);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.error-box[hidden] {
+  display: none;
+}
+
+.footer {
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+kbd {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-family: monospace;
+  font-size: 10.5px;
+}

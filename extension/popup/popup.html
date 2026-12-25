@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SelectSpeak</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div>
+      <h1>SelectSpeak</h1>
+      <p class="subtitle">Neural Read Aloud (English &amp; Arabic)</p>
+    </div>
+    <span id="statusBadge" class="status-badge">Checking...</span>
+  </header>
+
+  <section id="playbackCard" class="playback-card" hidden>
+    <div id="playbackLabel" class="playback-label"></div>
+    <div class="playback-btns">
+      <button id="pauseBtn" class="btn secondary" type="button">Pause</button>
+      <button id="stopBtn" class="btn danger" type="button">Stop</button>
+    </div>
+  </section>
+
+  <div class="field">
+    <label for="providerSelect">TTS Engine</label>
+    <select id="providerSelect">
+      <option value="local">Local Neural HD (Free — Edge Neural)</option>
+      <option value="openai">OpenAI TTS (API Key)</option>
+      <option value="elevenlabs">ElevenLabs (API Key)</option>
+    </select>
+  </div>
+
+  <div id="localSection" class="provider-section">
+    <div class="field">
+      <label for="localUrlInput">Local Server URL</label>
+      <input id="localUrlInput" type="url" placeholder="http://127.0.0.1:8787">
+    </div>
+    <div class="field">
+      <label for="enVoiceSelect">English Voice</label>
+      <select id="enVoiceSelect"></select>
+    </div>
+    <div class="field">
+      <label for="arVoiceSelect">Arabic Voice (الصوت العربي)</label>
+      <select id="arVoiceSelect"></select>
+    </div>
+  </div>
+
+  <div id="openaiSection" class="provider-section" hidden>
+    <div class="field">
+      <label for="openaiKeyInput">OpenAI API Key</label>
+      <input id="openaiKeyInput" type="password" placeholder="sk-...">
+    </div>
+    <div class="field">
+      <label for="openaiModelSelect">Model</label>
+      <select id="openaiModelSelect"></select>
+    </div>
+    <div class="two-col">
+      <div class="field">
+        <label for="openaiEnSelect">English Voice</label>
+        <select id="openaiEnSelect"></select>
+      </div>
+      <div class="field">
+        <label for="openaiArSelect">Arabic Voice</label>
+        <select id="openaiArSelect"></select>
+      </div>
+    </div>
+  </div>
+
+  <div id="elevenlabsSection" class="provider-section" hidden>
+    <div class="field">
+      <label for="elevenKeyInput">ElevenLabs API Key</label>
+      <input id="elevenKeyInput" type="password" placeholder="sk_...">
+    </div>
+    <div class="field">
+      <label for="elevenModelSelect">Model</label>
+      <select id="elevenModelSelect"></select>
+    </div>
+    <div class="two-col">
+      <div class="field">
+        <label for="elevenEnInput">English Voice ID</label>
+        <input id="elevenEnInput" type="text">
+      </div>
+      <div class="field">
+        <label for="elevenArInput">Arabic Voice ID</label>
+        <input id="elevenArInput" type="text">
+      </div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Playback Speed</label>
+    <div id="speedGroup" class="speed-group"></div>
+  </div>
+
+  <label class="toggle-row">
+    <input id="floatingToggle" type="checkbox">
+    <span>Show floating speaker button when selecting text</span>
+  </label>
+
+  <div class="test-row">
+    <button id="testEnBtn" class="btn primary" type="button">Test English</button>
+    <button id="testArBtn" class="btn primary" type="button">تجربة العربي</button>
+  </div>
+
+  <div id="errorBox" class="error-box" hidden></div>
+
+  <footer class="footer">
+    Shortcuts: <kbd>Alt+Shift+S</kbd> Speak · <kbd>Alt+Shift+P</kbd> Pause · <kbd>Alt+Shift+X</kbd> Stop
+  </footer>
+</div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>
